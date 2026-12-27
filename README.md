@@ -88,11 +88,15 @@
 > 建议放一段 30 秒 GIF：给写手出题 → 点「审稿·小红」→ 审稿出清单 → 自动转交 → 写手改稿 → 点「总结·小游」→ 自动转交 → 写手再改。
 > 位置约定：`docs/screenshots/`（截图）、`docs/demo.gif`（演示）。
 
+## 下载
+
+首个版本（P0）：[`v0.1.0-p0` Release](https://github.com/lingyuexingkong/xingtuo/releases/tag/v0.1.0-p0) → 附件 `XingTuo-1.25.2-Setup.exe`（约 140.7MB，Windows x64，未签名）。
+
 ---
 
 ## 安装 / 使用
 
-1. 到 Releases 下载 `星拓分身-<version>-Setup.exe`（Windows x64）。
+1. 到 Releases 下载 `XingTuo-<version>-Setup.exe`（Windows x64；安装后应用名显示为「星拓分身」）。
 2. 打开后到「设置 → 模型服务商」配置你的模型（任意 OpenAI 兼容 / DeepSeek / 硅基流动 / 豆包 等；不强制使用任何一家）。
 3. 右键底部三个胶囊，给**写手 / 审稿 / 总结**分别绑定模型、起昵称。
 4. 想用星拓面板与总结席位：在输入框下方「工作目录」授权一个文件夹（例如 `D:\我的课题`）；会自动建好四个子目录。
