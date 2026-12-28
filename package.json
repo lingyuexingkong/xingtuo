@@ -129,7 +129,7 @@
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
     "@epic-web/cachified": "^5.5.1",
-    "@faker-js/faker": "^8.0.2",
+    "@faker-js/faker": "^10.6.0",
     "@floating-ui/dom": "^1.7.5",
     "@huggingface/tokenizers": "0.2.0",
     "@jitl/quickjs-singlefile-browser-release-sync": "0.32.0",
