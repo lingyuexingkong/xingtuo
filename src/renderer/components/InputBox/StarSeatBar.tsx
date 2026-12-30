@@ -43,6 +43,9 @@ export interface StarSeatBarProps {
   compact?: boolean
   /** 左键点写手左半：激活写手为当前发言对象 */
   onActivateA?: () => void
+  /** 星拓分身：选定写手（A）模型后回调——写手席位就是主对话模型，需要同步给会话/默认模型。
+   *  返回 false 表示用户取消了切换（如确认改模弹窗点了取消），此时不改写手席位，保持与会话模型一致。 */
+  onPickWriterModel?: (provider: string, modelId: string) => boolean | Promise<boolean>
   /** 左键点写手右半：压缩写手上下文（原生手动压缩） */
   onCompressA?: () => void
   /** 左键点审稿左半：让审稿审当前稿 */
@@ -236,6 +239,7 @@ const StarSeatBar: FC<StarSeatBarProps> = ({
   bPercent = null,
   compact = false,
   onActivateA,
+  onPickWriterModel,
   onCompressA,
   onTriggerB,
   onTriggerC,
@@ -266,12 +270,20 @@ const StarSeatBar: FC<StarSeatBarProps> = ({
   }, [])
 
   const handlePickModel = useCallback(
-    (provider: string, model: string) => {
+    async (provider: string, model: string) => {
       const id = pickerSeatRef.current
       pickerSeatRef.current = null
       setPickerSeat(null)
       if (!id) {
         return
+      }
+      // 星拓分身：写手（A）就是主对话模型——先同步会话模型（可能弹「切换模型」确认），
+      // 取消则不改席位，避免胶囊显示的模型与实际生成用的会话模型不一致。
+      if (id === 'A' && onPickWriterModel) {
+        const applied = await onPickWriterModel(provider, model)
+        if (applied === false) {
+          return
+        }
       }
       const providerInfo = providerList.find((p) => p.id === provider)
       const vendorName = providerInfo?.name?.trim() || provider
@@ -279,7 +291,7 @@ const StarSeatBar: FC<StarSeatBarProps> = ({
       // 选完模型回到该席位的设置弹层，方便继续改昵称/角色指令（稍延迟，避开下拉关闭的点击事件）
       window.setTimeout(() => setOpenSeat(id), 150)
     },
-    [providerList]
+    [providerList, onPickWriterModel]
   )
 
   const percentInfo: Record<StartuoSeatId, { text: string; warn: boolean }> = useMemo(

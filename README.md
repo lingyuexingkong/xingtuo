@@ -85,12 +85,19 @@
 
 ## 演示 & 截图
 
-> 建议放一段 30 秒 GIF：给写手出题 → 点「审稿·小红」→ 审稿出清单 → 自动转交 → 写手改稿 → 点「总结·小游」→ 自动转交 → 写手再改。
-> 位置约定：`docs/screenshots/`（截图）、`docs/demo.gif`（演示）。
+演示视频（2026-12-30，约 1 分钟）：[`docs/demo-20261230.mp4`](docs/demo-20261230.mp4)
+里面对应：给写手出题 → 点审稿席位 → 审稿出意见清单 → 【审稿转交】→ 写手改稿 + 改动说明。
+
+> 说明：早先建议的 `docs/demo.gif` / `docs/screenshots/` 位置仍可用；至少保证只有这一个演示视频就够。
 
 ## 下载
 
-首个版本（P0）：[`v0.1.0-p0` Release](https://github.com/lingyuexingkong/xingtuo/releases/tag/v0.1.0-p0) → 附件 `XingTuo-1.25.2-Setup.exe`（约 140.7MB，Windows x64，未签名）。
+当前版本：**v0.1.1-1230**（`XingTuo-1.25.2-Setup.exe`，约 140.1MB，Windows x64，未签名，SHA256 `9C474373377967E0C1BA31F5C3FB46D69D0E54B123B9F0DBFDAF4B9FD8F2C4DE`）
+
+- 独立安装身份（`appId: cn.xingtuo.fenshen`）：与官方 Chatbox 并行安装、互不覆盖，卸载也不影响 Chatbox；
+- 星拓星芒图标（应用/桌面/托盘/页面内）；写手胶囊选模型即设为对话模型；审稿/写手提示词加固（事实不胡改、不整句照抄、新文件用 `write_file`）。
+
+早期版本（P0）：[`v0.1.0-p0` Release](https://github.com/lingyuexingkong/xingtuo/releases/tag/v0.1.0-p0) → 附件 `XingTuo-1.25.2-Setup.exe`（已过时：与官方 Chatbox 共用 appId，会互相覆盖，不建议再下载）。
 
 ---
 

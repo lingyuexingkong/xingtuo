@@ -1,5 +1,7 @@
 productName: 星拓分身
-appId: xyz.chatboxapp.app
+# [星拓分身 fork] 独立 appId：上游是 xyz.chatboxapp.app，共用会让 NSIS 把本安装包当成官方 Chatbox 的"升级"，
+# 从而覆盖官方 Chatbox 的安装目录/卸载器/桌面快捷方式（卸载星拓分身时会把 Chatbox 图标一起删掉）。
+appId: cn.xingtuo.fenshen
 # Match packages/chatbox-i18n/src/languages.ts using Windows/Linux locale filenames.
 electronLanguages:
   - en-US
@@ -96,6 +98,8 @@ win:
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
+  shortcutName: 星拓分身
+  uninstallDisplayName: 星拓分身 ${version}
   include: assets/installer.nsh
 
 linux:

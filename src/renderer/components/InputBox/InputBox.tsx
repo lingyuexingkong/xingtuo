@@ -148,6 +148,7 @@ import { mergeSessionAttachmentStatesIntoFiles, shouldRefetchSessionAttachmentSt
 import { getTrailingSkillCommand, insertSkillCommandText } from './skillCommand'
 import { getComposerPlaceholder, getSubmitAction, getSubmitControl, type SubmitOptions } from './submitAction'
 import StarSeatBar from './StarSeatBar'
+import { useStartuoSeatsResolved } from '@/stores/startuoSeats'
 import {
   compressStartuoReviewLine,
   getStartuoSeatBStats,
@@ -901,6 +902,9 @@ const InputBox = forwardRef<InputBoxRef, InputBoxProps>(
       return Math.round((totalTokens / effectiveContextWindow) * 100)
     }, [totalTokens, effectiveContextWindow, contextPending])
 
+    // 星拓分身：写手席位（A）配置（写手模型 = 主对话模型）
+    const startuoSeats = useStartuoSeatsResolved()
+
     // 星拓分身：写手胶囊百分比——模型窗口未知时按 128K 兜底（与审稿席位一致，避免永远显示 —）
     const STARTOU_FALLBACK_CONTEXT_WINDOW = 128000
     const startuoAPercent = useMemo(() => {
@@ -1350,12 +1354,12 @@ const InputBox = forwardRef<InputBoxRef, InputBoxProps>(
     )
 
     const handleSelectModel = useCallback(
-      async (provider: string, modelId: string) => {
+      async (provider: string, modelId: string): Promise<boolean> => {
         if (!onSelectModel) {
-          return
+          return false
         }
         if (model?.provider === provider && model?.modelId === modelId) {
-          return
+          return true
         }
         if (
           !(await confirmModelSwitchIfNeeded(
@@ -1367,9 +1371,10 @@ const InputBox = forwardRef<InputBoxRef, InputBoxProps>(
               }))
           ))
         ) {
-          return
+          return false
         }
         onSelectModel(provider, modelId)
+        return true
       },
       [
         sessionId,
@@ -1381,6 +1386,16 @@ const InputBox = forwardRef<InputBoxRef, InputBoxProps>(
         sessionMode,
       ]
     )
+
+    // 星拓分身：写手（A）席位已绑模型、但会话还没有模型时，自动把写手模型设为会话模型。
+    // P0 把输入框右下角原生「模型名」下拉换成了三席位胶囊，若只选了写手模型而会话 settings 里
+    // provider/modelId 为空，点发送会被原生 missing-model 校验拦下并弹「请选择模型」。
+    useEffect(() => {
+      const writer = startuoSeats.A
+      if (model?.provider && model?.modelId) return
+      if (!writer.provider || !writer.modelId) return
+      void handleSelectModel(writer.provider, writer.modelId)
+    }, [handleSelectModel, model?.modelId, model?.provider, startuoSeats.A.modelId, startuoSeats.A.provider])
 
     const startFilePreprocessing = (file: File, options: InsertFilesOptions = {}) => {
       const fileKey = StorageKeyGenerator.fileUniqKey(file)
@@ -2351,6 +2366,7 @@ const InputBox = forwardRef<InputBoxRef, InputBoxProps>(
                   aPercent={startuoAPercent}
                   bPercent={startuoBStats?.percent ?? null}
                   compact={isSmallScreen}
+                  onPickWriterModel={(provider, modelId) => handleSelectModel(provider, modelId)}
                   onActivateA={() => {
                     dom.focusMessageInput()
                   }}
